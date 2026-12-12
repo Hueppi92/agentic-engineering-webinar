@@ -30,7 +30,6 @@ Bräuche und Neujahr. Inhalte, Hinweise und Belohnungstexte stehen in `data.js`:
 ```js
 {
   stage: 1,
-  type: "mc",
   question: "…",
   options: ["…", "…", "…", "…"],
   correctIndex: 2,
