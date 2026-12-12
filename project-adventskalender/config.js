@@ -4,6 +4,7 @@
 const CONFIG = {
   STORAGE_KEY: "adventskalender.progress.v1",
   TOTAL_DOORS: 24,
-  // Date locking is wired up in Epic 2. Epic 1 always plays sequentially.
+  // false: the calendar can be played through immediately (workshop/demo).
+  // true: doors unlock on their December date (see README).
   DATE_LOCK_ENABLED: false,
 };

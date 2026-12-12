@@ -54,7 +54,7 @@
         <div id="quiz-view">
           <p id="dialog-kicker" class="dialog-kicker"></p>
           <h2 id="dialog-title" class="dialog-title"></h2>
-          <div id="answer-options" class="answer-list"></div>
+          <div id="task-body" class="task-body"></div>
           <p id="answer-feedback" class="feedback" role="status" aria-live="polite"></p>
           <p id="answer-hint" class="hint" aria-live="polite" hidden></p>
         </div>
@@ -64,6 +64,46 @@
           <h2 id="reward-title" class="dialog-title" tabindex="-1"></h2>
           <p id="reward-text" class="reward-text"></p>
           <button id="reward-continue" class="button button-primary" type="button">Weiter</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="finale-dialog" class="finale-dialog" aria-labelledby="finale-title">
+      <div class="finale-scene">
+        <div class="finale-snow" aria-hidden="true"></div>
+        <div class="finale-baubles" aria-hidden="true">
+          <span class="bauble bauble--1"></span>
+          <span class="bauble bauble--2"></span>
+          <span class="bauble bauble--3"></span>
+          <span class="bauble bauble--4"></span>
+          <span class="bauble bauble--5"></span>
+          <span class="bauble bauble--6"></span>
+          <span class="bauble bauble--7"></span>
+          <span class="bauble bauble--8"></span>
+          <span class="bauble bauble--9"></span>
+          <span class="bauble bauble--10"></span>
+        </div>
+
+        <div class="finale-tree" aria-hidden="true">
+          <span class="finale-star">⭐</span>
+          <span class="finale-tree-emoji">🎄</span>
+        </div>
+
+        <div class="finale-content">
+          <p class="finale-kicker">Türchen 24 · Finale</p>
+          <h2 id="finale-title" class="finale-title" tabindex="-1">Frohe Weihnachten!</h2>
+          <p class="finale-text">
+            Du hast alle 24 Türchen geöffnet. Der Baum leuchtet, die Kugeln funkeln — genieße den
+            weihnachtlichen Glanz.
+          </p>
+          <div class="finale-actions">
+            <button id="finale-replay" class="button button-primary" type="button">
+              Nochmal spielen
+            </button>
+            <button id="finale-close" class="button button-ghost" type="button">
+              Kalender ansehen
+            </button>
+          </div>
         </div>
       </div>
     </dialog>
