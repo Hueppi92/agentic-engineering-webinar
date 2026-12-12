@@ -197,13 +197,14 @@
 
   function getDoorLabel(day, doorState) {
     const data = getDoorData(day);
+    const prefix = day === TOTAL ? "Finale, " : "";
     if (doorState === "solved") {
-      return `Türchen ${day}, gelöst: ${data ? data.rewardShort : "geschafft"}`;
+      return `${prefix}Türchen ${day}, gelöst: ${data ? data.rewardShort : "geschafft"}`;
     }
     if (doorState === "open") {
-      return `Türchen ${day}, jetzt spielbar`;
+      return `${prefix}Türchen ${day}, jetzt spielbar`;
     }
-    return `Türchen ${day}, verriegelt`;
+    return `${prefix}Türchen ${day}, verriegelt`;
   }
 
   function renderDoor(day, slotIndex) {

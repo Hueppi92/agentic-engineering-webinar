@@ -161,7 +161,7 @@ const DOORS = [
     day: 15,
     type: "mc",
     question: "Wie heißt der letzte Tag des Jahres?",
-    options: ["Nikolaus", "Advent", "Silvester", "Epiphania"],
+    options: ["Nikolaus", "Advent", "Silvester", "Epiphanias"],
     correctIndex: 2,
     hint: "Er trägt den Namen eines Papstes.",
     rewardEmoji: "🎆",
