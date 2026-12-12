@@ -1,13 +1,10 @@
 :root {
   --night-950: #050c16;
-  --night-900: #081526;
   --night-800: #0d2135;
-  --panel: #132c42;
   --gold: #e8b65a;
   --gold-bright: #ffd98f;
   --gold-soft: rgba(232, 182, 90, 0.18);
   --ember: #ff8a5c;
-  --ember-soft: rgba(255, 138, 92, 0.16);
   --pine: #2f7d5f;
   --pine-bright: #66b897;
   --cream: #f8f0e1;
@@ -19,6 +16,8 @@
   --radius-sm: 10px;
   --shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
   --focus-ring: 0 0 0 4px rgba(255, 217, 143, 0.55);
+  --font-display: Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --title-gradient: linear-gradient(120deg, var(--cream) 18%, var(--gold-bright) 55%, var(--gold) 100%);
 }
 
 * {
@@ -58,7 +57,7 @@ body::before {
 
 .night {
   position: fixed;
-  inset: 0;
+  inset: -15%;
   z-index: 0;
   pointer-events: none;
   opacity: 0.35;
@@ -67,15 +66,16 @@ body::before {
     radial-gradient(circle at 140px 20px, rgba(255, 255, 255, 0.4) 0 1px, transparent 2px),
     radial-gradient(circle at 220px 110px, rgba(255, 138, 92, 0.45) 0 1px, transparent 2px);
   background-size: 300px 220px;
-  animation: drift 30s linear infinite;
+  animation: night-drift 40s linear infinite;
+  will-change: transform;
 }
 
-@keyframes drift {
+@keyframes night-drift {
   from {
-    background-position: 0 0, 0 0, 0 0;
+    transform: translate3d(0, 0, 0);
   }
   to {
-    background-position: 120px 220px, -80px 220px, 60px 220px;
+    transform: translate3d(-120px, -220px, 0);
   }
 }
 
@@ -88,24 +88,29 @@ body::before {
   text-align: center;
 }
 
-.eyebrow {
-  margin: 0 0 10px;
+.eyebrow,
+.dialog-kicker,
+.finale-kicker {
   color: var(--gold);
-  font-size: 0.74rem;
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  font-size: 0.74rem;
 }
 
 h1 {
   margin: 0;
   max-width: 100%;
   overflow-wrap: break-word;
-  font-family: Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-family: var(--font-display);
   font-size: clamp(2.4rem, 6.6vw, 4rem);
   font-weight: 700;
   line-height: 1.05;
-  background: linear-gradient(120deg, var(--cream) 18%, var(--gold-bright) 55%, var(--gold) 100%);
+  background: var(--title-gradient);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -237,6 +242,7 @@ main {
 }
 
 .stage {
+  position: relative;
   display: grid;
   grid-template-columns: 44px minmax(0, 1fr) 30px;
   align-items: center;
@@ -259,15 +265,18 @@ main {
     box-shadow 0.16s ease;
 }
 
+.stage:focus-visible,
+.button:focus-visible,
+.dialog-close:focus-visible,
+.answer-option:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
 .stage:hover:not(:disabled) {
   transform: translateY(-2px);
   border-color: var(--gold);
   box-shadow: 0 10px 22px rgba(0, 0, 0, 0.28);
-}
-
-.stage:focus-visible {
-  outline: none;
-  box-shadow: var(--focus-ring);
 }
 
 .stage:disabled {
@@ -295,20 +304,26 @@ main {
   background:
     radial-gradient(circle at 88% 20%, rgba(255, 217, 143, 0.2), transparent 45%),
     linear-gradient(140deg, rgba(27, 57, 82, 0.98), rgba(12, 32, 52, 1));
-  animation: fuse-glow 2.8s ease-in-out infinite;
 }
 
-@keyframes fuse-glow {
+.stage--ready::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: 0 0 20px 2px rgba(255, 217, 143, 0.32);
+  opacity: 0.35;
+  animation: fuse-pulse 2.8s ease-in-out infinite;
+}
+
+@keyframes fuse-pulse {
   0%,
   100% {
-    box-shadow:
-      0 8px 18px rgba(0, 0, 0, 0.25),
-      0 0 0 0 rgba(255, 217, 143, 0);
+    opacity: 0.25;
   }
   50% {
-    box-shadow:
-      0 12px 24px rgba(0, 0, 0, 0.3),
-      0 0 20px 2px rgba(255, 217, 143, 0.28);
+    opacity: 0.7;
   }
 }
 
@@ -334,7 +349,7 @@ main {
 }
 
 .stage-index {
-  font-family: Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-family: var(--font-display);
   font-size: 1.2rem;
   font-weight: 700;
   line-height: 1;
@@ -363,7 +378,7 @@ main {
 }
 
 .stage--finale .stage-name {
-  font-family: Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-family: var(--font-display);
   font-size: 1.18rem;
 }
 
@@ -466,11 +481,6 @@ main {
     box-shadow 0.15s ease;
 }
 
-.button:focus-visible {
-  outline: none;
-  box-shadow: var(--focus-ring);
-}
-
 .button:hover {
   transform: translateY(-1px);
 }
@@ -502,19 +512,27 @@ main {
 /* Dialog                                                                     */
 /* ------------------------------------------------------------------------- */
 
-.dialog {
-  width: min(92vw, 560px);
-  max-width: 560px;
-  max-height: 90vh;
+.dialog,
+.finale-dialog {
   padding: 0;
   border: none;
   background: transparent;
   color: var(--cream);
 }
 
+.dialog::backdrop,
+.finale-dialog::backdrop {
+  backdrop-filter: blur(5px);
+}
+
+.dialog {
+  width: min(92vw, 560px);
+  max-width: 560px;
+  max-height: 90vh;
+}
+
 .dialog::backdrop {
   background: rgba(3, 8, 15, 0.78);
-  backdrop-filter: blur(5px);
 }
 
 .dialog-inner {
@@ -557,23 +575,15 @@ main {
   background: rgba(232, 182, 90, 0.14);
 }
 
-.dialog-close:focus-visible {
-  outline: none;
-  box-shadow: var(--focus-ring);
-}
-
 .dialog-kicker {
   margin: 0 40px 10px 0;
-  color: var(--gold);
   font-size: 0.72rem;
-  font-weight: 700;
   letter-spacing: 0.16em;
-  text-transform: uppercase;
 }
 
 .dialog-title {
   margin: 0 0 24px;
-  font-family: Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-family: var(--font-display);
   font-size: clamp(1.4rem, 4vw, 1.8rem);
   font-weight: 700;
   line-height: 1.25;
@@ -612,11 +622,6 @@ main {
   border-color: var(--gold);
   background: rgba(232, 182, 90, 0.1);
   transform: translateX(2px);
-}
-
-.answer-option:focus-visible {
-  outline: none;
-  box-shadow: var(--focus-ring);
 }
 
 .answer-option:disabled {
@@ -692,15 +697,10 @@ main {
   width: min(96vw, 780px);
   max-width: 780px;
   max-height: 92vh;
-  padding: 0;
-  border: none;
-  background: transparent;
-  color: var(--cream);
 }
 
 .finale-dialog::backdrop {
   background: rgba(2, 6, 12, 0.88);
-  backdrop-filter: blur(4px);
 }
 
 .finale-close {
@@ -851,19 +851,15 @@ main {
 
 .finale-kicker {
   margin: 0 0 10px;
-  color: var(--gold);
   font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
 }
 
 .finale-title {
   margin: 0 0 12px;
-  font-family: Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-family: var(--font-display);
   font-size: clamp(2rem, 5.5vw, 3.2rem);
   line-height: 1.1;
-  background: linear-gradient(120deg, var(--cream) 20%, var(--gold-bright) 60%, var(--gold) 100%);
+  background: var(--title-gradient);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -985,10 +981,14 @@ main {
 @media (prefers-reduced-motion: reduce) {
   .night,
   .battery-spark,
-  .stage--ready,
+  .stage--ready::after,
   .burst,
   .finale-rocket {
     animation: none;
+  }
+
+  .stage--ready::after {
+    opacity: 0.45;
   }
 
   .burst {
