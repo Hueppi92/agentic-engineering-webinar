@@ -32,3 +32,10 @@
 
 **Umfang:** Epic 1 und Epic 2 sind umgesetzt. Accounts/Profile (Epic 3) sind bewusst nicht Teil
 dieses Projekts.
+
+### Theme-Update — rotes Filz
+
+- Adventskalender auf ein rotes Filz-Design umgestellt: Filztextur, Ziernähte an Kacheln und
+  Kalenderrahmen, goldene Akzente
+- Gelöste Türchen erscheinen als grüne Filz-Kacheln; Finale und Dialoge sind ebenfalls im
+  Filz-Look gehalten

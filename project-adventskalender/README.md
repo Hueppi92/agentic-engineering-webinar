@@ -53,7 +53,7 @@ Zum Aktivieren einfach `DATE_LOCK_ENABLED: true` setzen und die Seite neu laden.
 | Datei | Zweck |
 | --- | --- |
 | `index.html` | Grundgerüst, Kalender, Aufgaben-Dialog, Finale |
-| `styles.css` | Design („gemütliche Winternacht“), responsive Layout, Animationen |
+| `styles.css` | Design (rotes Filz-Theme mit Ziernaht), responsive Layout, Animationen |
 | `config.js` | Laufzeit-Konfiguration (Storage-Key, Türchenzahl, Datums-Toggle) |
 | `data.js` | Alle 24 Aufgaben, Hinweise, Ziel-Reihenfolgen und Belohnungen |
 | `app.js` | Spiellogik, Datums-Freischaltung, Rendering, Persistenz |
