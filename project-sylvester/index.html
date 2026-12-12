@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sylvester-Feuerwerks-Batterie</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="night" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <p class="eyebrow">12 Lunten · ein Funke bis Mitternacht</p>
+      <h1>Feuerwerks-Batterie</h1>
+      <p class="subtitle">
+        Entzünde Stufe für Stufe. Jede richtige Antwort lässt den Funken zur nächsten Lunte
+        springen — bis zum großen Finale an der Spitze.
+      </p>
+
+      <div class="progress">
+        <span id="progress-count">0 von 12 Stufen gezündet</span>
+        <div
+          class="progress-bar"
+          role="progressbar"
+          aria-label="Fortschritt"
+          aria-valuemin="0"
+          aria-valuemax="12"
+          aria-valuenow="0"
+        >
+          <span id="progress-fill"></span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="battery-section" aria-label="Feuerwerks-Batterie mit 12 Stufen">
+        <div class="battery">
+          <div class="battery-top" aria-hidden="true">
+            <span class="battery-spark">🎇</span>
+          </div>
+          <div id="battery-stages" class="battery-stages"></div>
+          <div class="battery-base" aria-hidden="true">
+            <span>Batterie</span>
+          </div>
+        </div>
+      </section>
+
+      <p id="status-message" class="status-message" role="status" aria-live="polite"></p>
+    </main>
+
+    <footer class="site-footer">
+      <button id="reset-button" class="button button-ghost" type="button">
+        Fortschritt zurücksetzen
+      </button>
+    </footer>
+
+    <dialog id="stage-dialog" class="dialog" aria-labelledby="dialog-title">
+      <div class="dialog-inner">
+        <button id="dialog-close" class="dialog-close" type="button" aria-label="Dialog schließen">
+          ×
+        </button>
+
+        <div id="quiz-view">
+          <p id="dialog-kicker" class="dialog-kicker"></p>
+          <h2 id="dialog-title" class="dialog-title"></h2>
+          <div id="answer-options" class="answer-list"></div>
+          <p id="answer-feedback" class="feedback" role="status" aria-live="polite"></p>
+          <p id="answer-hint" class="hint" aria-live="polite" hidden></p>
+        </div>
+
+        <div id="reward-view" hidden>
+          <p id="reward-kicker" class="dialog-kicker"></p>
+          <h2 id="reward-title" class="dialog-title" tabindex="-1"></h2>
+          <p id="reward-text" class="reward-text"></p>
+          <button id="reward-continue" class="button button-primary" type="button">Weiter</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="finale-dialog" class="finale-dialog" aria-labelledby="finale-title">
+      <div class="finale-scene">
+        <button
+          id="finale-dismiss"
+          class="dialog-close finale-close"
+          type="button"
+          aria-label="Finale schließen"
+        >
+          ×
+        </button>
+
+        <div class="finale-bursts" aria-hidden="true">
+          <span class="burst burst--1"></span>
+          <span class="burst burst--2"></span>
+          <span class="burst burst--3"></span>
+          <span class="burst burst--4"></span>
+          <span class="finale-rocket">🎆</span>
+        </div>
+
+        <div class="finale-content">
+          <p class="finale-kicker">Stufe 12 · Finale</p>
+          <h2 id="finale-title" class="finale-title" tabindex="-1">Frohes neues Jahr!</h2>
+          <p class="finale-text">
+            Die ganze Batterie brennt. Zwölf Lunten, zwölf Funken — der Himmel gehört dir.
+          </p>
+          <div class="finale-actions">
+            <button id="finale-replay" class="button button-primary" type="button">
+              Nochmal spielen
+            </button>
+            <button id="finale-close" class="button button-ghost" type="button">
+              Batterie ansehen
+            </button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <noscript>
+      <p class="status-message">Dieses Spiel benötigt JavaScript. Bitte aktiviere es in deinem Browser.</p>
+    </noscript>
+
+    <script src="config.js"></script>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
