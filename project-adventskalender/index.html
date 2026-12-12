@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Adventskalender-Quiz</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="snow" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <p class="eyebrow">24 Türchen · ein weihnachtliches Quiz</p>
+      <h1>Adventskalender</h1>
+      <p class="subtitle">
+        Löse die Aufgabe hinter jedem Türchen und arbeite dich bis zum großen Finale am 24. Dezember.
+      </p>
+
+      <div class="progress">
+        <span id="progress-count">0 von 24 Türchen geöffnet</span>
+        <div
+          class="progress-bar"
+          role="progressbar"
+          aria-label="Fortschritt"
+          aria-valuemin="0"
+          aria-valuemax="24"
+          aria-valuenow="0"
+        >
+          <span id="progress-fill"></span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="calendar" aria-label="Adventskalender mit 24 Türchen">
+        <div id="calendar-grid" class="calendar-grid"></div>
+      </section>
+
+      <p id="status-message" class="status-message" role="status" aria-live="polite"></p>
+    </main>
+
+    <footer class="site-footer">
+      <button id="reset-button" class="button button-ghost" type="button">
+        Fortschritt zurücksetzen
+      </button>
+    </footer>
+
+    <dialog id="door-dialog" class="dialog" aria-labelledby="dialog-title">
+      <div class="dialog-inner">
+        <button id="dialog-close" class="dialog-close" type="button" aria-label="Dialog schließen">
+          ×
+        </button>
+
+        <div id="quiz-view">
+          <p id="dialog-kicker" class="dialog-kicker"></p>
+          <h2 id="dialog-title" class="dialog-title"></h2>
+          <div id="answer-options" class="answer-list"></div>
+          <p id="answer-feedback" class="feedback" role="status" aria-live="polite"></p>
+          <p id="answer-hint" class="hint" hidden></p>
+        </div>
+
+        <div id="reward-view" hidden>
+          <p id="reward-kicker" class="dialog-kicker"></p>
+          <h2 id="reward-title" class="dialog-title" tabindex="-1"></h2>
+          <p id="reward-text" class="reward-text"></p>
+          <button id="reward-continue" class="button button-primary" type="button">Weiter</button>
+        </div>
+      </div>
+    </dialog>
+
+    <noscript>
+      <p class="status-message">Dieses Spiel benötigt JavaScript. Bitte aktiviere es in deinem Browser.</p>
+    </noscript>
+
+    <script src="config.js"></script>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
