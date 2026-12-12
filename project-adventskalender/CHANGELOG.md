@@ -15,5 +15,20 @@
 - Tastaturbedienung, sichtbare Fokus-Zustände und `aria-live`-Rückmeldungen
 - Läuft direkt per `file://` und ist für statisches Hosting vorbereitet
 
-**Als Nächstes (Epic 2):** Text- und Speedclick-Aufgaben, Datums-Freischaltung über
-`DATE_LOCK_ENABLED` und das weihnachtliche Finale am Türchen 24.
+### Epic 2 — Datums-Logik, Mini-Games & Finale
+
+- Sieben Türchen sind jetzt Texteingaben; Groß-/Kleinschreibung, Leerzeichen, Umlaute und ein
+  führender Artikel werden tolerant behandelt
+- Zwei Türchen sind Reihenfolge-Spiele: fünf Symbole in der angezeigten Ziel-Reihenfolge anklicken,
+  ohne Zeitlimit und per Tastatur bedienbar
+- Nach drei Fehlversuchen erscheint ein Tipp; beim Reihenfolge-Spiel wird zusätzlich das nächste
+  erwartete Symbol hervorgehoben
+- Datums-Freischaltung über `DATE_LOCK_ENABLED` in `config.js`: tägliche Freischaltung im Dezember,
+  sequenzielles Nachholen verpasster Tage, zukünftige Türchen bleiben verriegelt
+- Großes weihnachtliches Finale am Türchen 24 mit Schneefall, fallenden Kugeln, leuchtendem Baum und
+  Stern; „Nochmal spielen“ und „Kalender ansehen“
+- Finale und alle Animationen respektieren `prefers-reduced-motion`
+- Gelöste Türchen 24 öffnet das Finale erneut
+
+**Umfang:** Epic 1 und Epic 2 sind umgesetzt. Accounts/Profile (Epic 3) sind bewusst nicht Teil
+dieses Projekts.
