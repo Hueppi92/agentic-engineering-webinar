@@ -6,5 +6,5 @@ const CONFIG = {
   TOTAL_DOORS: 24,
   // false: the calendar can be played through immediately (workshop/demo).
   // true: doors unlock on their December date (see README).
-  DATE_LOCK_ENABLED: false,
+  DATE_LOCK_ENABLED: true,
 };
