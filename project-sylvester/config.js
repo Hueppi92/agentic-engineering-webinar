@@ -3,5 +3,4 @@
 
 const CONFIG = {
   STORAGE_KEY: "sylvester.progress.v1",
-  TOTAL_STAGES: 12,
 };

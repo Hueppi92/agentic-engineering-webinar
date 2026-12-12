@@ -4,7 +4,6 @@
 const STAGES = [
   {
     stage: 1,
-    type: "mc",
     question: "Welches Land begrüßt das neue Jahr traditionell als erstes?",
     options: ["Australien", "Neuseeland", "Kiribati", "Fidschi"],
     correctIndex: 2,
@@ -15,7 +14,6 @@ const STAGES = [
   },
   {
     stage: 2,
-    type: "mc",
     question: "Wie viele Schläge schlägt eine klassische Uhr um Mitternacht?",
     options: ["Zehn", "Zwölf", "Vierundzwanzig", "Sechzig"],
     correctIndex: 1,
@@ -26,7 +24,6 @@ const STAGES = [
   },
   {
     stage: 3,
-    type: "mc",
     question: "Was wünscht man in Deutschland traditionell zu Silvester?",
     options: ["Frohe Ostern", "Einen guten Rutsch", "Schöne Ferien", "Guten Appetit"],
     correctIndex: 1,
@@ -37,7 +34,6 @@ const STAGES = [
   },
   {
     stage: 4,
-    type: "mc",
     question: "Wie heißt der Brauch, geschmolzenes Metall in Wasser zu gießen?",
     options: ["Bleigießen", "Kerzenziehen", "Apfeltauchen", "Korkenknallen"],
     correctIndex: 0,
@@ -48,7 +44,6 @@ const STAGES = [
   },
   {
     stage: 5,
-    type: "mc",
     question: "Welches Gebäck isst man in Deutschland traditionell zu Silvester?",
     options: ["Stollen", "Croissant", "Berliner", "Lebkuchen"],
     correctIndex: 2,
@@ -59,7 +54,6 @@ const STAGES = [
   },
   {
     stage: 6,
-    type: "mc",
     question: "Womit stößt man um Mitternacht traditionell an?",
     options: ["Kakao", "Apfelsaft", "Sekt", "Tee"],
     correctIndex: 2,
@@ -70,7 +64,6 @@ const STAGES = [
   },
   {
     stage: 7,
-    type: "mc",
     question: "Was wird um Mitternacht traditionell gezündet?",
     options: ["Adventskerzen", "Osterfeuer", "Grill", "Feuerwerk"],
     correctIndex: 3,
@@ -81,7 +74,6 @@ const STAGES = [
   },
   {
     stage: 8,
-    type: "mc",
     question: "Welcher Glücksbringer ist ein kleines Tier mit Ringelschwanz?",
     options: ["Glückspilz", "Glücksschwein", "Glücksklee", "Hufeisen"],
     correctIndex: 1,
@@ -92,7 +84,6 @@ const STAGES = [
   },
   {
     stage: 9,
-    type: "mc",
     question: "Wie nennt man die guten Vorsätze für das neue Jahr?",
     options: ["Weihnachtswünsche", "Neujahrsvorsätze", "Adventskalender", "Sommerpläne"],
     correctIndex: 1,
@@ -103,7 +94,6 @@ const STAGES = [
   },
   {
     stage: 10,
-    type: "mc",
     question: "Welche Farbe hat ein Glückskleeblatt?",
     options: ["Rot", "Blau", "Grün", "Gold"],
     correctIndex: 2,
@@ -114,7 +104,6 @@ const STAGES = [
   },
   {
     stage: 11,
-    type: "mc",
     question: "Wie heißt der letzte Tag des Jahres?",
     options: ["Nikolaus", "Silvester", "Neujahr", "Advent"],
     correctIndex: 1,
@@ -123,15 +112,14 @@ const STAGES = [
     rewardShort: "Mitternacht",
     reward: "Fast Mitternacht — Stufe 11 ist gezündet!",
   },
+  // Stage 12 uses the finale instead of a reward overlay.
   {
     stage: 12,
-    type: "mc",
     question: "Wie heißt der erste Tag des neuen Jahres?",
     options: ["Silvester", "Heiligabend", "Nikolaustag", "Neujahr"],
     correctIndex: 3,
     hint: "Es beginnt mit dem 1. Januar.",
     rewardEmoji: "🎆",
     rewardShort: "Finale",
-    reward: "Die letzte Lunte brennt — das Finale beginnt!",
   },
 ];

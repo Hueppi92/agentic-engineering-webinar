@@ -1,8 +1,13 @@
 (function () {
   "use strict";
 
-  const TOTAL = CONFIG.TOTAL_STAGES;
+  const TOTAL = STAGES.length;
   const STORAGE_KEY = CONFIG.STORAGE_KEY;
+
+  const STAGE_LABELS = {
+    locked: { status: "Verriegelt", mark: "🔒", aria: "verriegelt" },
+    ready: { status: "Bereit zum Zünden", mark: "✨", aria: "bereit zum Zünden" },
+  };
 
   const elements = {
     stageList: document.getElementById("battery-stages"),
@@ -34,7 +39,6 @@
   let state = null;
   let activeStage = null;
   let wrongAttempts = 0;
-  let focusStageAfterClose = null;
 
   // ---------------------------------------------------------------------------
   // Persistence
@@ -127,7 +131,7 @@
 
   function getStatusMessage() {
     if (isComplete()) {
-      return "Alle 12 Stufen sind gezündet.";
+      return `Alle ${TOTAL} Stufen sind gezündet.`;
     }
     return `Stufe ${getNextStage()} ist bereit.`;
   }
@@ -152,10 +156,7 @@
     if (stageState === "ignited") {
       return `${prefix}Stufe ${stage}, gezündet: ${data.rewardShort}`;
     }
-    if (stageState === "ready") {
-      return `${prefix}Stufe ${stage}, bereit zum Zünden`;
-    }
-    return `${prefix}Stufe ${stage}, verriegelt`;
+    return `${prefix}Stufe ${stage}, ${STAGE_LABELS[stageState].aria}`;
   }
 
   function renderStage(stage, data) {
@@ -188,17 +189,21 @@
       main.appendChild(
         createElement("span", "stage-status stage-status--ignited", `${data.rewardEmoji} ${data.rewardShort}`),
       );
-    } else if (stageState === "ready") {
-      main.appendChild(createElement("span", "stage-status stage-status--ready", "Bereit zum Zünden"));
     } else {
-      main.appendChild(createElement("span", "stage-status stage-status--locked", "Verriegelt"));
+      main.appendChild(
+        createElement(
+          "span",
+          `stage-status stage-status--${stageState}`,
+          STAGE_LABELS[stageState].status,
+        ),
+      );
     }
     stageElement.appendChild(main);
 
     const mark = createElement(
       "span",
       "stage-mark",
-      stageState === "ignited" ? "✓" : stageState === "ready" ? "✨" : "🔒",
+      stageState === "ignited" ? "✓" : STAGE_LABELS[stageState].mark,
     );
     mark.setAttribute("aria-hidden", "true");
     stageElement.appendChild(mark);
@@ -221,6 +226,7 @@
     const ignitedCount = state.ignitedStages.length;
     elements.progressCount.textContent = `${ignitedCount} von ${TOTAL} Stufen gezündet`;
     elements.progressFill.style.width = `${(ignitedCount / TOTAL) * 100}%`;
+    elements.progressBar.setAttribute("aria-valuemax", String(TOTAL));
     elements.progressBar.setAttribute("aria-valuenow", String(ignitedCount));
   }
 
@@ -245,6 +251,18 @@
     }
   }
 
+  function showDialogView(view, labelledBy, focusTarget) {
+    elements.quizView.hidden = view !== "quiz";
+    elements.rewardView.hidden = view !== "reward";
+    elements.dialog.setAttribute("aria-labelledby", labelledBy);
+    openDialog();
+    window.requestAnimationFrame(() => {
+      if (elements.dialog.open && focusTarget) {
+        focusTarget.focus();
+      }
+    });
+  }
+
   function renderOptions(data) {
     const fragment = document.createDocumentFragment();
     data.options.forEach((option, index) => {
@@ -262,66 +280,42 @@
 
   function openStage(stage) {
     const data = getStageData(stage);
-    if (!data) {
+    if (!data || (!isIgnited(stage) && stage !== getNextStage())) {
+      return;
+    }
+
+    if (isIgnited(stage)) {
+      activeStage = null;
+      if (stage === TOTAL) {
+        showFinale();
+      } else {
+        showReward(data, true);
+      }
       return;
     }
 
     activeStage = stage;
-    focusStageAfterClose = stage;
     wrongAttempts = 0;
-
-    if (isIgnited(stage)) {
-      if (stage === TOTAL) {
-        activeStage = null;
-        focusStageAfterClose = TOTAL;
-        showFinale();
-        return;
-      }
-      showReward(data, true);
-      return;
-    }
-
-    if (stage !== getNextStage()) {
-      return;
-    }
-
-    elements.quizView.hidden = false;
-    elements.rewardView.hidden = true;
     elements.dialogKicker.textContent = `Stufe ${stage} · Multiple-Choice`;
     elements.dialogTitle.textContent = data.question;
     elements.answerFeedback.textContent = "";
     elements.answerHint.hidden = true;
     elements.answerHint.textContent = "";
     renderOptions(data);
-    elements.dialog.setAttribute("aria-labelledby", "dialog-title");
-    openDialog();
-
-    window.requestAnimationFrame(() => {
-      const firstOption = elements.answerOptions.querySelector(".answer-option");
-      if (firstOption) {
-        firstOption.focus();
-      }
-    });
+    showDialogView(
+      "quiz",
+      "dialog-title",
+      elements.answerOptions.querySelector(".answer-option"),
+    );
   }
 
   function showReward(data, replay) {
-    elements.quizView.hidden = true;
-    elements.rewardView.hidden = false;
     elements.rewardKicker.textContent = replay
       ? `Stufe ${data.stage} · Belohnung`
       : `Stufe ${data.stage} gezündet`;
-    elements.rewardTitle.textContent = replay
-      ? data.rewardShort
-      : isComplete()
-        ? "Alle Stufen gezündet!"
-        : "Gezündet!";
+    elements.rewardTitle.textContent = replay ? data.rewardShort : "Gezündet!";
     elements.rewardText.textContent = data.reward;
-    elements.dialog.setAttribute("aria-labelledby", "reward-title");
-    openDialog();
-
-    window.requestAnimationFrame(() => {
-      elements.rewardTitle.focus();
-    });
+    showDialogView("reward", "reward-title", elements.rewardTitle);
   }
 
   function showFinale() {
@@ -329,31 +323,25 @@
       elements.finaleDialog.showModal();
     }
     window.requestAnimationFrame(() => {
-      elements.finaleTitle.focus();
+      if (elements.finaleDialog.open) {
+        elements.finaleTitle.focus();
+      }
     });
   }
 
   function handleCorrect(data) {
-    elements.answerFeedback.textContent = "Richtig!";
-    elements.answerOptions.querySelectorAll(".answer-option").forEach((option) => {
-      option.disabled = true;
-    });
-
     state.ignitedStages.push(data.stage);
-    state.ignitedStages.sort((left, right) => left - right);
     saveProgress();
     renderBattery();
 
     if (isComplete()) {
-      focusStageAfterClose = TOTAL;
       elements.dialog.close();
       showFinale();
-      announce("Alle 12 Stufen gezündet — das Finale beginnt!");
+      announce(`Alle ${TOTAL} Stufen gezündet — das Finale beginnt!`);
       return;
     }
 
     const nextStage = getNextStage();
-    focusStageAfterClose = nextStage === null ? data.stage : nextStage;
     showReward(data, false);
     announce(`Stufe ${data.stage} gezündet. Stufe ${nextStage} ist jetzt bereit.`);
   }
@@ -377,16 +365,19 @@
     state = createProgress();
     saveProgress();
     renderBattery();
-    focusStageAfterClose = null;
   }
 
-  function focusReadyStageOrReset() {
-    const nextStage = getNextStage();
-    if (nextStage !== null) {
-      focusStage(nextStage);
+  function focusStageOrReset(stage) {
+    if (stage !== null) {
+      focusStage(stage);
     } else {
       elements.resetButton.focus();
     }
+  }
+
+  function focusNextStageOrComplete() {
+    const nextStage = getNextStage();
+    focusStageOrReset(nextStage === null ? TOTAL : nextStage);
   }
 
   // ---------------------------------------------------------------------------
@@ -419,46 +410,27 @@
     }
   });
 
-  elements.dialogClose.addEventListener("click", () => {
-    elements.dialog.close();
-  });
-
-  elements.rewardContinue.addEventListener("click", () => {
-    elements.dialog.close();
+  [elements.dialogClose, elements.rewardContinue].forEach((button) => {
+    button.addEventListener("click", () => elements.dialog.close());
   });
 
   elements.dialog.addEventListener("close", () => {
     activeStage = null;
     wrongAttempts = 0;
-    renderBattery();
-
-    const targetStage = focusStageAfterClose;
-    focusStageAfterClose = null;
-    if (targetStage !== null) {
-      focusStage(targetStage);
-    } else {
-      elements.resetButton.focus();
-    }
+    focusNextStageOrComplete();
   });
 
   elements.finaleReplay.addEventListener("click", () => {
     resetGame();
     elements.finaleDialog.close();
     announce("Neues Spiel gestartet. Stufe 1 ist bereit.");
-    focusReadyStageOrReset();
   });
 
-  elements.finaleClose.addEventListener("click", () => {
-    elements.finaleDialog.close();
+  [elements.finaleClose, elements.finaleDismiss].forEach((button) => {
+    button.addEventListener("click", () => elements.finaleDialog.close());
   });
 
-  elements.finaleDismiss.addEventListener("click", () => {
-    elements.finaleDialog.close();
-  });
-
-  elements.finaleDialog.addEventListener("close", () => {
-    focusStage(TOTAL);
-  });
+  elements.finaleDialog.addEventListener("close", focusNextStageOrComplete);
 
   elements.resetButton.addEventListener("click", () => {
     const confirmed = window.confirm(
@@ -469,8 +441,8 @@
     }
 
     resetGame();
-    announce("Fortschritt zurückgesetzt. Stufe 1 ist bereit.");
-    focusReadyStageOrReset();
+    announce(`Fortschritt zurückgesetzt. ${getStatusMessage()}`);
+    focusStageOrReset(getNextStage());
   });
 
   // ---------------------------------------------------------------------------
